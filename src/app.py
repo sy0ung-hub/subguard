@@ -1,4 +1,4 @@
-from flask import Flask, render_template_string, request
+from flask import Flask, redirect, render_template_string, request, url_for
 from src.db import get_connection, init_db
 
 app = Flask(__name__)
@@ -42,6 +42,7 @@ def index():
                 (service, cost),
             )
             conn.commit()
+        return redirect(url_for("index"))
 
     with get_connection() as conn:
         subscriptions = conn.execute(
